@@ -65,8 +65,13 @@ You need **JDK 21 or newer** and **Maven** (or just IntelliJ IDEA, which comes w
      ```
      mvn compile exec:java -Dexec.mainClass=com.chaselippel.Main
      ```
+When it starts, it shows a menu with options 1–5:
 
-It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite it finds, then tells you which court has the most.
+- **1** checks the dining courts using your current favorites
+- **2** adds a favorite
+- **3** removes a favorite
+- **4** shows your favorites list
+- **5** quits the program
 
 ### Example
 
