@@ -68,6 +68,27 @@ You need **JDK 21 or newer** and **Maven** (or just IntelliJ IDEA, which comes w
 
 It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite it finds, then tells you which court has the most.
 
+### Example
+
+`Favorites.txt`:
+```
+Chicken Alfredo Pizza
+Chicken Bacon Ranch Pizza
+Buffalo Chicken Pizza
+Mashed Potatoes
+Rotini
+```
+
+Output:
+```
+No favorites at Ford today.
+Found favorite at Wiley: Rotini
+No favorites at Hillenbrand today.
+No favorites at Windsor today.
+No favorites at Earhart today.
+Go to Wiley today it has 1 favorite.
+```
+
 ## Roadmap
 
 **MVP (done):**
@@ -90,17 +111,6 @@ It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite i
 - [ ] Write JUnit tests for the logic
 
 ## Demo
-
-Example output:
-
-```
-No favorites at Ford today.
-Found favorite at Wiley: Rotini
-No favorites at Hillenbrand today.
-No favorites at Windsor today.
-No favorites at Earhart today.
-Go to Wiley today it has 1 favorite.
-```
 
 *Video walkthrough coming soon.*
 
