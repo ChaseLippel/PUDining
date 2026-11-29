@@ -72,11 +72,67 @@ It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite i
 
 `Favorites.txt`:
 ```
-Chicken Alfredo Pizza
-Chicken Bacon Ranch Pizza
-Buffalo Chicken Pizza
-Mashed Potatoes
-Rotini
+Welcome to the Purdue Dining Favorite Finder!
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+4
+1: Chicken Alfredo Pizza
+2: Chicken Bacon Ranch Pizza
+3: Buffalo Chicken Pizza
+4: Mashed Potatoes
+5: Rotini
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+2
+What food do you want to add?: 
+Broccoli
+Added: Broccoli
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+4
+1: Chicken Alfredo Pizza
+2: Chicken Bacon Ranch Pizza
+3: Buffalo Chicken Pizza
+4: Mashed Potatoes
+5: Rotini
+6: Broccoli
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+3
+What food do you want to remove?: 
+Broccoli
+Removed: Broccoli
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+1
+No favorites at Ford today.
+Found favorite at Wiley: Rotini
+No favorites at Hillenbrand today.
+No favorites at Windsor today.
+No favorites at Earhart today.
+Go to Wiley today it has 1 favorite.
+1. Scan dining halls for favorites
+2. Add a favorite
+3. Remove a favorite
+4. Show favorites
+5. Quit
+5
+Goodbye!
 ```
 
 Output:
@@ -105,7 +161,7 @@ Go to Wiley today it has 1 favorite.
 
 - [ ] Show which meal each favorite is served at and where
 - [ ] Check the whole week, not just today, to make a plan
-- [ ] Add or remove favorites easily with commands
+- [x] Add or remove favorites easily with commands
 - [ ] Filter by dietary options like vegan or vegetarian
 - [ ] Cache each day's menu so it isn't calling the API every time
 - [ ] Write JUnit tests for the logic
