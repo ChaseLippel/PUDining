@@ -25,6 +25,29 @@ public class Main {
             System.out.println("Favorites is empty fill it with favorite foods!");
             return;
         }
+
+        checkCourts(client, favorites);
+
+    }
+
+    static Menu fetchMenu(HttpClient client, String court, LocalDate date) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/" + court + "/" + date))
+                .build();
+        HttpResponse<String> response;
+        try {
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException e) {
+            return null;
+        }
+
+        if (response.statusCode() != 200) {
+            return null;
+        }
+        return new Gson().fromJson(response.body(), Menu.class);
+    }
+
+    static void checkCourts(HttpClient client, List<String> favorites) throws InterruptedException, IOException {
         String bestCourt = null;
         int mostMatches = 0;
 
@@ -65,25 +88,6 @@ public class Main {
         } else {
             System.out.println("No dining court has your favorites today.");
         }
-
-
-    }
-
-    static Menu fetchMenu(HttpClient client, String court, LocalDate date) throws IOException, InterruptedException {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/" + court + "/" + date))
-                .build();
-        HttpResponse<String> response;
-        try {
-            response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (IOException e) {
-            return null;
-        }
-
-        if (response.statusCode() != 200) {
-            return null;
-        }
-        return new Gson().fromJson(response.body(), Menu.class);
     }
 
     static List<String> loadFavorites(String fileName) throws IOException {
