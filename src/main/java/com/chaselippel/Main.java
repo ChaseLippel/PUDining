@@ -17,13 +17,15 @@ public class Main {
         HttpClient client = HttpClient.newHttpClient();
 
         List<String> favorites = loadFavorites("Favorites.txt");
+        String bestCourt = null;
+        int mostMatches = 0;
 
         List<String> Courts = new ArrayList<String>();
-        Courts.add("Wiley");
         Courts.add("Ford");
-        Courts.add("Earhart");
-        Courts.add("Windsor");
+        Courts.add("Wiley");
         Courts.add("Hillenbrand");
+        Courts.add("Windsor");
+        Courts.add("Earhart");
 
         for (String court : Courts) {
             Menu menu = fetchMenu(client, court, LocalDate.now());
@@ -39,7 +41,17 @@ public class Main {
                 for (String favoriteMatched : favFound) {
                     System.out.println("Found Favorite at " + court + ": " + favoriteMatched);
                 }
+
+                if(favFound.size() > mostMatches) {
+                    mostMatches = favFound.size();
+                    bestCourt = court;
+                }
             }
+        }
+        if(mostMatches != 0 ) {
+            System.out.println("Go to " + bestCourt + " today it has " + mostMatches + " of your favorites.");
+        } else {
+            System.out.println("No dining court has your favorites today.");
         }
 
 
