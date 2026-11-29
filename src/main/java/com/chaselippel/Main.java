@@ -19,20 +19,22 @@ public class Main {
         List<String> favorites = loadFavorites("Favorites.txt");
         System.out.println("Favorites: " + favorites);
 
-        Menu menu = fetchMenu(client, "Ford", LocalDate.now());
+        Menu menu = fetchMenu(client, "Wiley", LocalDate.now());
         if (menu == null) {
             System.out.println("Could not retrieve a response.");
             return;
         }
 
-        for (Meal meal : menu.getMeals()) {
-            System.out.println("Meal: " + meal.getName());
-            for (Station station : meal.getStations()) {
-                for (Item item : station.getItems()) {
-                    System.out.println("Item: " + item.getName());
-                }
+        List<String> favFound = compareMatches(menu, favorites);
+        if(favFound.isEmpty()) {
+            System.out.println("No favorites at Wiley today.");
+        } else {
+            for (String favoriteMatched : favFound) {
+                System.out.println("Found Favorite: " + favoriteMatched);
             }
         }
+
+
     }
 
     static Menu fetchMenu(HttpClient client, String court, LocalDate date) throws IOException, InterruptedException {
@@ -48,13 +50,29 @@ public class Main {
     }
 
     static List<String> loadFavorites(String fileName) throws IOException {
-        List<String> tasks = new ArrayList<>();
+        List<String> favorites = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                tasks.add(line);
+                favorites.add(line);
             }
         }
-        return tasks;
+        return favorites;
+    }
+
+    static List<String> compareMatches(Menu menu, List<String> favorites) {
+        List<String> matches = new ArrayList<>();
+        for (String favorite : favorites) {
+            for (Meal meal : menu.getMeals()) {
+                for (Station station : meal.getStations()) {
+                    for (Item item : station.getItems()) {
+                        if (item.getName().equalsIgnoreCase(favorite.trim()) && !matches.contains(item.getName())) {
+                            matches.add(item.getName());
+                        }
+                    }
+                }
+            }
+        }
+        return matches;
     }
 }
