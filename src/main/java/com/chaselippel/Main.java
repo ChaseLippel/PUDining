@@ -19,6 +19,7 @@ public class Main {
         List<String> favorites;
         try {
             favorites = loadFavorites("Favorites.txt");
+        // This line checks if the file is missing and if it is then it creates an empty one
         } catch(FileNotFoundException e) {
             System.out.println("Favorites.txt not found. Creating it.");
             favorites = new ArrayList<>();
@@ -47,6 +48,7 @@ public class Main {
                         System.out.println("You didn't type anything.");
                     } else {
                         boolean same = false;
+                        // ignores capitalization so there isn't the same thing just different capitalization
                         for(String favorite : favorites) {
                             if(favorite.equalsIgnoreCase(item)) {
                                 same = true;
@@ -63,11 +65,23 @@ public class Main {
                 } else if(choice == 3) {
                     System.out.println("What food do you want to remove?: ");
                     String item = scanner.nextLine().trim();
-                    if(favorites.remove(item)) {
-                        System.out.println("Removed: " + item);
-                        saveFavorites("Favorites.txt", favorites);
+                    if(item.isEmpty()) {
+                        System.out.println("You didn't type anything.");
                     } else {
-                        System.out.println("Item not found!");
+                        boolean same = false;
+                        for(String favorite : favorites) {
+                            if(favorite.equalsIgnoreCase(item)) {
+                                same = true;
+                                System.out.println("Removed: " + favorite);
+                                favorites.remove(favorite);
+                                // It stops it from going further after removing the item already
+                                break;
+                            }
+                        }
+                        if(!same) {
+                            System.out.println("Item not in list!");
+                        }
+                        saveFavorites("Favorites.txt", favorites);
                     }
                 } else if(choice == 4) {
                     if (favorites.isEmpty()) {
@@ -99,6 +113,7 @@ public class Main {
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
+            // returns null in case of no internet connection so it doesn't feed an empty menu
             return null;
         }
 
@@ -121,6 +136,7 @@ public class Main {
         String bestCourt = null;
         int mostMatches = 0;
 
+        // creates a list of all courts to scan through them in a For Loop
         List<String> courts = new ArrayList<String>();
         courts.add("Ford");
         courts.add("Wiley");
@@ -165,7 +181,11 @@ public class Main {
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                favorites.add(line);
+                line = line.trim();
+                if (!line.isEmpty()) {
+                    // checks if the line is empty so an empty file doesn't count as having a favorite
+                    favorites.add(line);
+                }
             }
         }
         return favorites;
@@ -173,11 +193,16 @@ public class Main {
 
     static List<String> compareMatches(Menu menu, List<String> favorites) {
         List<String> matches = new ArrayList<>();
+        // checks if it can even get send back meals like when a court is closed it will just return null
+        if (menu.getMeals() == null) {
+            return matches;
+        }
         for (String favorite : favorites) {
             for (Meal meal : menu.getMeals()) {
                 for (Station station : meal.getStations()) {
                     for (Item item : station.getItems()) {
-                        if (item.getName().equalsIgnoreCase(favorite.trim()) && !matches.contains(item.getName())) {
+                        if (item.getName().equalsIgnoreCase(favorite) && !matches.contains(item.getName())) {
+                            // same food can show up at more than one meal so only count it once.
                             matches.add(item.getName());
                         }
                     }
