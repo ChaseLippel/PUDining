@@ -25,7 +25,7 @@ public class Main {
             System.out.println("Favorites is empty fill it with favorite foods!");
             return;
         }
-
+        saveFavorites("Favorites.txt", favorites);
         checkCourts(client, favorites);
 
     }
@@ -45,6 +45,15 @@ public class Main {
             return null;
         }
         return new Gson().fromJson(response.body(), Menu.class);
+    }
+
+    static void saveFavorites(String fileName, List<String> favorites) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            for (String favorite : favorites) {
+                writer.write(favorite);
+                writer.newLine();
+            }
+        }
     }
 
     static void checkCourts(HttpClient client, List<String> favorites) throws InterruptedException, IOException {
