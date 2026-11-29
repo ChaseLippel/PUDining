@@ -19,7 +19,7 @@ The full feature breakdown is in the [Eisenhower Matrix](docs/eisenhower-matrix.
 
 ## Tech Stack
 
-- **Language:** Java 25
+- **Language:** Java 21+
 - **Build tool:** Maven
 - **HTTP requests:** `java.net.http.HttpClient`
 - **Parsing:** Gson
@@ -51,7 +51,7 @@ PUDining/
 
 ## Setup
 
-You need **JDK 25** and **Maven** (or just IntelliJ IDEA, which comes with Maven).
+You need **JDK 21 or newer** and **Maven** (or just IntelliJ IDEA, which comes with Maven).
 
 1. Clone the repo:
    ```
@@ -70,7 +70,17 @@ It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite i
 
 ## Roadmap
 
-Planned features after the MVP (from the "Schedule" quadrant):
+**MVP (done):**
+
+- [x] Set up GitHub repo and Maven project
+- [x] Fetch a single dining court's menu from the Purdue Dining API
+- [x] Parse the menu JSON into Java classes with Gson
+- [x] Load favorite foods from `Favorites.txt`
+- [x] Match favorites against the menu (ignoring case and duplicates)
+- [x] Check all five dining courts
+- [x] Recommend the best court and handle errors (missing file, empty file, no network)
+
+**Planned (from the "Schedule" quadrant):**
 
 - [ ] Show which meal each favorite is served at and where
 - [ ] Check the whole week, not just today, to make a plan
@@ -78,6 +88,10 @@ Planned features after the MVP (from the "Schedule" quadrant):
 - [ ] Filter by dietary options like vegan or vegetarian
 - [ ] Cache each day's menu so it isn't calling the API every time
 - [ ] Write JUnit tests for the logic
+
+## Demo
+
+*Video walkthrough coming soon.*
 
 ## Author
 
