@@ -4,14 +4,14 @@ A Java command-line tool that checks every Purdue dining court's menu for your f
 
 ## The Problem
 
-Purdue has a lot of dining courts with menus that change every meal, so finding out when my favorite foods are being served means checking each dining court one by one. I often skip going to the dining hall when my favorite food is being served because I am too lazy to check.
+The Purdue Dining app is hard to navigate and check through every single dining court. I often just skip out on dining courts because it takes too long to check if they have what I want and just get fast food. What I want to fix is to create a program that loads and goes through an entire txt file full of my favorite dining court foods. Then it outputs what dining court has what and which one has the most matches.
 
 ## How It Works
 
-- Fetch the entire dining court menu and all the foods being served that day
-- Grab a list filled with favorite foods of the USER
-- Parse the two lists
-- Compare the two lists and return the best possible dining court for that day
+- Loads Favorites.txt and makes every line into an item in a list
+- Uses the Purdue API and gets every single dining court menu
+- Converts the menu into an object that can be scanned through
+- Compares the two and prints the matches and what dining court has the most matches
 
 ![System Diagram](docs/system-diagram.png)
 
