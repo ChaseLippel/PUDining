@@ -47,7 +47,7 @@ public class Main {
                 System.out.println("No favorites at " + court + " today.");
             } else {
                 for (String favoriteMatched : favFound) {
-                    System.out.println("Found Favorite at " + court + ": " + favoriteMatched);
+                    System.out.println("Found favorite at " + court + ": " + favoriteMatched);
                 }
 
                 if(favFound.size() > mostMatches) {
@@ -57,7 +57,11 @@ public class Main {
             }
         }
         if(mostMatches != 0 ) {
-            System.out.println("Go to " + bestCourt + " today it has " + mostMatches + " of your favorites.");
+            if(mostMatches == 1) {
+                System.out.println("Go to " + bestCourt + " today it has " + mostMatches + " favorite.");
+            } else {
+                System.out.println("Go to " + bestCourt + " today it has " + mostMatches + " favorites.");
+            }
         } else {
             System.out.println("No dining court has your favorites today.");
         }
