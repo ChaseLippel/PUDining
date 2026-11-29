@@ -91,6 +91,17 @@ It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite i
 
 ## Demo
 
+Example output:
+
+```
+No favorites at Ford today.
+Found favorite at Wiley: Rotini
+No favorites at Hillenbrand today.
+No favorites at Windsor today.
+No favorites at Earhart today.
+Go to Wiley today it has 1 favorite.
+```
+
 *Video walkthrough coming soon.*
 
 ## Author
