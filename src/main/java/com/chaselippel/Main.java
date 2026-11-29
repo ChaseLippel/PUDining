@@ -9,25 +9,86 @@ import java.net.http.HttpResponse;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 
 public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
         HttpClient client = HttpClient.newHttpClient();
+        Scanner scanner = new Scanner(System.in);
         List<String> favorites;
         try {
             favorites = loadFavorites("Favorites.txt");
         } catch(FileNotFoundException e) {
-            System.out.println("Favorites.txt not found. Favorites.txt must be in project folder create it.");
-            return;
+            System.out.println("Favorites.txt not found. Creating it.");
+            favorites = new ArrayList<>();
+            saveFavorites("Favorites.txt", favorites);
         }
-        if (favorites.isEmpty()) {
-            System.out.println("Favorites is empty fill it with favorite foods!");
-            return;
-        }
-        saveFavorites("Favorites.txt", favorites);
-        checkCourts(client, favorites);
 
+        System.out.println("Welcome to the Purdue Dining Favorite Finder!");
+        while(true) {
+            System.out.println("1. Scan dining halls for favorites");
+            System.out.println("2. Add a favorite");
+            System.out.println("3. Remove a favorite");
+            System.out.println("4. Show favorites");
+            System.out.println("5. Quit");
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                if(choice == 1) {
+                    if (favorites.isEmpty()) {
+                        System.out.println("Favorites is empty fill it with favorite foods!");
+                    } else {
+                        checkCourts(client, favorites);
+                    }
+                } else if(choice == 2) {
+                    System.out.println("What food do you want to add?: ");
+                    String item = scanner.nextLine().trim();
+                    if(item.isEmpty()) {
+                        System.out.println("You didn't type anything.");
+                    } else {
+                        boolean same = false;
+                        for(String favorite : favorites) {
+                            if(favorite.equalsIgnoreCase(item)) {
+                                same = true;
+                            }
+                        }
+                        if(same) {
+                            System.out.println("Item already in list!");
+                        } else {
+                            favorites.add(item);
+                            System.out.println("Added: " + item);
+                            saveFavorites("Favorites.txt", favorites);
+                        }
+                    }
+                } else if(choice == 3) {
+                    System.out.println("What food do you want to remove?: ");
+                    String item = scanner.nextLine().trim();
+                    if(favorites.remove(item)) {
+                        System.out.println("Removed: " + item);
+                        saveFavorites("Favorites.txt", favorites);
+                    } else {
+                        System.out.println("Item not found!");
+                    }
+                } else if(choice == 4) {
+                    if (favorites.isEmpty()) {
+                        System.out.println("Favorites is empty.");
+                    } else {
+                        int index = 1;
+                        for (String favorite : favorites) {
+                            System.out.println(index + ": " + favorite);
+                            index++;
+                        }
+                    }
+                } else if(choice == 5) {
+                    System.out.println("Goodbye!");
+                    return;
+                } else {
+                    System.out.println("Not a valid option!");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Type a number 1-5.");
+            }
+        }
     }
 
     static Menu fetchMenu(HttpClient client, String court, LocalDate date) throws IOException, InterruptedException {
