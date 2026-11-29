@@ -12,24 +12,32 @@ public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
         HttpClient client = HttpClient.newHttpClient();
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/Wiley/" + LocalDate.now()))
-                .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        Menu menu = fetchMenu(client, "Ford", LocalDate.now());
+        if (menu == null) {
+            System.out.println("Could not retrieve a response.");
+            return;
+        }
 
-        if(response.statusCode() != 200) {
-            IO.println("Could not retrieve a response.");
-        } else {
-            Gson gson = new Gson();
-            Menu menu = gson.fromJson(response.body(), Menu.class);
-            for(Meal meal : menu.getMeals()) {
-                System.out.println("Meal: " + meal.getName());
-                for(Station station : meal.getStations()) {
-                    for(Item item : station.getItems()) {
-                        System.out.println("Item: " + item.getName());
-                    }
+        for (Meal meal : menu.getMeals()) {
+            System.out.println("Meal: " + meal.getName());
+            for (Station station : meal.getStations()) {
+                for (Item item : station.getItems()) {
+                    System.out.println("Item: " + item.getName());
                 }
             }
         }
+    }
+
+    static Menu fetchMenu(HttpClient client, String court, LocalDate date)
+            throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/" + court + "/" + date))
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200) {
+            return null;
+        }
+        return new Gson().fromJson(response.body(), Menu.class);
     }
 }
