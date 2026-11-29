@@ -1,13 +1,12 @@
 package com.chaselippel;
 import com.google.gson.Gson;
-import java.io.IOException;
+
+import java.io.*;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.LocalDate;
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,19 +14,28 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
         HttpClient client = HttpClient.newHttpClient();
-
-        List<String> favorites = loadFavorites("Favorites.txt");
+        List<String> favorites;
+        try {
+            favorites = loadFavorites("Favorites.txt");
+        } catch(FileNotFoundException e) {
+            System.out.println("Favorites.txt not found. Favorites.txt must be in project folder create it.");
+            return;
+        }
+        if (favorites.isEmpty()) {
+            System.out.println("Favorites is empty fill it with favorite foods!");
+            return;
+        }
         String bestCourt = null;
         int mostMatches = 0;
 
-        List<String> Courts = new ArrayList<String>();
-        Courts.add("Ford");
-        Courts.add("Wiley");
-        Courts.add("Hillenbrand");
-        Courts.add("Windsor");
-        Courts.add("Earhart");
+        List<String> courts = new ArrayList<String>();
+        courts.add("Ford");
+        courts.add("Wiley");
+        courts.add("Hillenbrand");
+        courts.add("Windsor");
+        courts.add("Earhart");
 
-        for (String court : Courts) {
+        for (String court : courts) {
             Menu menu = fetchMenu(client, court, LocalDate.now());
             if (menu == null) {
                 System.out.println("Couldn't get the menu for " + court + ".");
@@ -61,7 +69,12 @@ public class Main {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/" + court + "/" + date))
                 .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response;
+        try {
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException e) {
+            return null;
+        }
 
         if (response.statusCode() != 200) {
             return null;
