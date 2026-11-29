@@ -6,24 +6,25 @@ A Java command-line tool that checks every Purdue dining court's menu for your f
 
 Purdue has a lot of dining courts with menus that change every meal, so finding out when my favorite foods are being served means checking each dining court one by one. I often skip going to the dining hall when my favorite food is being served because I am too lazy to check.
 
-## How It Works 
+## How It Works
 
 - Fetch the entire dining court menu and all the foods being served that day
 - Grab a list filled with favorite foods of the USER
 - Parse the two lists
 - Compare the two lists and return the best possible dining court for that day
 
-![System Diagram](System%20Diagram.png)
+![System Diagram](docs/system-diagram.png)
 
-The full feature breakdown is in the [Eisenhower Matrix](Eisenhower%20Matrix.pdf).
+The full feature breakdown is in the [Eisenhower Matrix](docs/eisenhower-matrix.pdf).
 
 ## Tech Stack
 
-- **Language:** Java
+- **Language:** Java 25
+- **Build tool:** Maven
 - **HTTP requests:** `java.net.http.HttpClient`
 - **Parsing:** Gson
 - **Dates:** `java.time.LocalDate`
-- **Reading files:** `java.nio.file.Files` and `Scanner`
+- **Reading files:** `BufferedReader` and `FileReader`
 - **Data storage:** `Favorites.txt` (plain text, one favorite food per line)
 - **Data source:** [Purdue Dining API](https://api.hfs.purdue.edu/menus/v2/locations/) — free and public, no API key needed
 - **Version control:** Git and GitHub
@@ -33,16 +34,39 @@ The full feature breakdown is in the [Eisenhower Matrix](Eisenhower%20Matrix.pdf
 
 ```
 PUDining/
-├── src/                    Java source code
-├── Eisenhower Matrix.pdf   Feature planning (MVP vs. later vs. cut)
-├── System Diagram.png      Flowchart of how the program works
-├── System Diagram.drawio   Editable source for the diagram
+├── docs/
+│   ├── eisenhower-matrix.pdf    Feature planning (MVP vs. later vs. cut)
+│   ├── system-diagram.png       Flowchart of how the program works
+│   └── system-diagram.drawio    Editable source for the diagram
+├── src/main/java/com/chaselippel/
+│   ├── Main.java                Fetches menus, matches favorites, picks the best court
+│   ├── Menu.java                Data classes that Gson fills in
+│   ├── Meal.java                  from the API's JSON response
+│   ├── Station.java
+│   └── Item.java
+├── Favorites.txt                Your favorite foods, one per line
+├── pom.xml                      Maven build file (Java version + Gson)
 └── README.md
 ```
 
 ## Setup
 
-*Coming soon — setup and run instructions will be added once the MVP is built.*
+You need **JDK 25** and **Maven** (or just IntelliJ IDEA, which comes with Maven).
+
+1. Clone the repo:
+   ```
+   git clone https://github.com/ChaseLippel/PUDining.git
+   cd PUDining
+   ```
+2. Open `Favorites.txt` and put one food per line. Names need to match how they show up on the dining court menu (capitalization doesn't matter).
+3. Run it from the project folder so it can find `Favorites.txt`:
+   - **IntelliJ:** open the folder as a Maven project and run `Main`.
+   - **Terminal:**
+     ```
+     mvn compile exec:java -Dexec.mainClass=com.chaselippel.Main
+     ```
+
+It checks Ford, Wiley, Hillenbrand, Windsor and Earhart, prints every favorite it finds, then tells you which court has the most.
 
 ## Roadmap
 
