@@ -24,7 +24,7 @@ The full feature breakdown is in the [Eisenhower Matrix](Eisenhower%20Matrix.pdf
 - **Parsing:** Gson
 - **Dates:** `java.time.LocalDate`
 - **Reading files:** `java.nio.file.Files` and `Scanner`
-- **Data storage:** `favorites.txt` (plain text, one favorite food per line)
+- **Data storage:** `Favorites.txt` (plain text, one favorite food per line)
 - **Data source:** [Purdue Dining API](https://api.hfs.purdue.edu/menus/v2/locations/) — free and public, no API key needed
 - **Version control:** Git and GitHub
 - **IDE:** IntelliJ IDEA
