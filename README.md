@@ -77,6 +77,16 @@ When it starts, it shows a menu with options 1–5:
 
 `Favorites.txt`:
 ```
+Chicken Alfredo Pizza
+Chicken Bacon Ranch Pizza
+Buffalo Chicken Pizza
+Mashed Potatoes
+Chicken
+Rotini
+```
+
+Output:
+```
 Welcome to the Purdue Dining Favorite Finder!
 1. Scan dining halls for favorites
 2. Add a favorite
@@ -138,16 +148,6 @@ Go to Wiley today it has 1 favorite.
 5. Quit
 5
 Goodbye!
-```
-
-Output:
-```
-No favorites at Ford today.
-Found favorite at Wiley: Rotini
-No favorites at Hillenbrand today.
-No favorites at Windsor today.
-No favorites at Earhart today.
-Go to Wiley today it has 1 favorite.
 ```
 
 ## Roadmap
