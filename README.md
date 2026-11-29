@@ -173,8 +173,7 @@ Go to Wiley today it has 1 favorite.
 
 ## Demo
 
-*Video walkthrough coming soon.*
-
+https://youtu.be/6mBBjLPhEDw
 ## Author
 
 Chase Lippel — [@ChaseLippel](https://github.com/ChaseLippel)
