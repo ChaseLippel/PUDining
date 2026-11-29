@@ -17,20 +17,28 @@ public class Main {
         HttpClient client = HttpClient.newHttpClient();
 
         List<String> favorites = loadFavorites("Favorites.txt");
-        System.out.println("Favorites: " + favorites);
 
-        Menu menu = fetchMenu(client, "Wiley", LocalDate.now());
-        if (menu == null) {
-            System.out.println("Could not retrieve a response.");
-            return;
-        }
+        List<String> Courts = new ArrayList<String>();
+        Courts.add("Wiley");
+        Courts.add("Ford");
+        Courts.add("Earhart");
+        Courts.add("Windsor");
+        Courts.add("Hillenbrand");
 
-        List<String> favFound = compareMatches(menu, favorites);
-        if(favFound.isEmpty()) {
-            System.out.println("No favorites at Wiley today.");
-        } else {
-            for (String favoriteMatched : favFound) {
-                System.out.println("Found Favorite: " + favoriteMatched);
+        for (String court : Courts) {
+            Menu menu = fetchMenu(client, court, LocalDate.now());
+            if (menu == null) {
+                System.out.println("Couldn't get the menu for " + court + ".");
+                continue;
+            }
+
+            List<String> favFound = compareMatches(menu, favorites);
+            if(favFound.isEmpty()) {
+                System.out.println("No favorites at " + court + " today.");
+            } else {
+                for (String favoriteMatched : favFound) {
+                    System.out.println("Found Favorite at " + court + ": " + favoriteMatched);
+                }
             }
         }
 
