@@ -85,7 +85,7 @@ Chicken
 Rotini
 ```
 
-Output:
+Sample run:
 ```
 Welcome to the Purdue Dining Favorite Finder!
 1. Scan dining halls for favorites
