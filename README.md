@@ -170,6 +170,7 @@ Goodbye!
 - [ ] Filter by dietary options like vegan or vegetarian
 - [ ] Cache each day's menu so it isn't calling the API every time
 - [ ] Write JUnit tests for the logic
+- [ ] Create a GUI for the Program
 
 ## Demo
 
